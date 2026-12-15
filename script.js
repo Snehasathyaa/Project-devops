@@ -1,78 +1,64 @@
 
-// Initialize icons
-lucide.createIcons();
-
-// MOBILE NAVIGATION
-const menuToggle = document.getElementById("menuToggle");
+const menu = document.getElementById("menu");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("open");
+// Mobile navigation
+menu.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
 
-    menuToggle.innerHTML = navLinks.classList.contains("open")
-        ? '<i data-lucide="x"></i>'
-        : '<i data-lucide="menu"></i>';
-
-    lucide.createIcons();
+    menu.textContent = navLinks.classList.contains("show")
+        ? "✕"
+        : "☰";
 });
 
-// CLOSE MENU WHEN LINK IS CLICKED
-document.querySelectorAll(".nav-link").forEach(link => {
+// Close menu after clicking a link
+document.querySelectorAll(".nav-links a").forEach(link => {
     link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-
-        menuToggle.innerHTML = '<i data-lucide="menu"></i>';
-        lucide.createIcons();
+        navLinks.classList.remove("show");
+        menu.textContent = "☰";
     });
 });
 
-// SCROLL REVEAL ANIMATION
-const revealElements = document.querySelectorAll(
-    ".section, .skill-card, .project-card, .contact-content"
+// Reveal animation on scroll
+const revealItems = document.querySelectorAll(
+    ".section, .project, .skill, .contact"
 );
 
-revealElements.forEach(element => {
-    element.classList.add("reveal");
-});
-
-const observer = new IntersectionObserver(entries => {
+const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
-            entry.target.classList.add("show");
+            entry.target.classList.add("visible");
             observer.unobserve(entry.target);
         }
     });
 }, {
-    threshold: 0.12
+    threshold: 0.15
 });
 
-revealElements.forEach(element => {
-    observer.observe(element);
+revealItems.forEach(item => {
+    item.classList.add("reveal");
+    observer.observe(item);
 });
 
-// ACTIVE NAVIGATION
-const sections = document.querySelectorAll("section[id]");
-const navItems = document.querySelectorAll(".nav-link");
+// Active navigation
+const allSections = document.querySelectorAll("section[id]");
+const allLinks = document.querySelectorAll(".nav-links a");
 
 window.addEventListener("scroll", () => {
     let current = "";
 
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop - 150;
-
-        if (window.scrollY >= sectionTop) {
-            current = section.getAttribute("id");
+    allSections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 180) {
+            current = section.id;
         }
     });
 
-    navItems.forEach(link => {
-        link.classList.remove("active");
-
-        if (link.getAttribute("href") === "#" + current) {
-            link.classList.add("active");
-        }
+    allLinks.forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + current
+        );
     });
 });
 
-// CONSOLE MESSAGE
-console.log("Welcome to Alex Morgan's Portfolio!");
+console.log("Welcome to Sneha's Portfolio!");
