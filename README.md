@@ -51,13 +51,11 @@ This project uses two Ubuntu EC2 instances.
 ### 1. Application Server
 
 - Operating System: Ubuntu
-- Private IP: `172.31.3.88`
 - Purpose: Docker installation and portfolio application deployment.
 
 ### 2. Monitoring Server
 
 - Operating System: Ubuntu
-- Private IP: `172.31.12.55`
 - Purpose: Prometheus and Grafana installation.
 
 ## 🐳 Phase 1: Docker Installation on Application Server
