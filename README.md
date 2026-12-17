@@ -235,7 +235,7 @@ Grafana uses Prometheus as its data source to display:
 | Server | Port | Purpose |
 |---|---:|---|
 | Application Server | 22 | SSH |
-| Application Server | 8000 | Dockerized portfolio website |
+| Application Server | 8080 | Dockerized portfolio website |
 | Application Server | 9100 | Node Exporter |
 | Monitoring Server | 22 | SSH |
 | Monitoring Server | 9090 | Prometheus |
